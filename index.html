@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090d" />
+  <title>CrashWorld — 3D Driving Sandbox</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <div id="loading" class="overlay center-overlay">
+      <div class="glass intro-card">
+        <div class="eyebrow">NETLIFY PLAYABLE BUILD</div>
+        <h1>CRASH<span>WORLD</span></h1>
+        <p>Drive • Destroy • Sandbox • Live Weather • Optional Spotify</p>
+        <button id="startBtn" class="primary">PLAY NOW</button>
+        <small>No account required. Spotify is optional.</small>
+      </div>
+    </div>
+
+    <header class="hud topbar hidden" id="topbar">
+      <div class="brand">CRASH<span>WORLD</span></div>
+      <div class="status-row">
+        <span id="cityLabel">Chandigarh</span>
+        <span id="weatherLabel">CLEAR</span>
+        <span id="timeLabel">DAY</span>
+      </div>
+      <button id="menuBtn" class="icon-btn" title="Settings">☰</button>
+    </header>
+
+    <section class="hud speed-card hidden" id="speedCard">
+      <div class="speed"><span id="speed">0</span><small>km/h</small></div>
+      <div class="gear">GEAR <b id="gear">N</b></div>
+      <div class="damage-bar"><i id="damageFill"></i></div>
+      <div class="tiny-row"><span>INTEGRITY</span><b id="integrity">100%</b></div>
+    </section>
+
+    <section class="hud objective-card hidden" id="objectiveCard">
+      <b>SANDBOX</b>
+      <span>Find the ramp, crusher and hammer.</span>
+      <span class="keys">WASD drive • SPACE handbrake • R reset • C camera</span>
+    </section>
+
+    <section class="hud radio-card hidden" id="radioCard">
+      <div class="radio-head">
+        <div>
+          <small>IN-CAR RADIO</small>
+          <b id="trackTitle">Crash FM</b>
+        </div>
+        <button id="spotifyBtn" class="spotify-btn">Connect Spotify</button>
+      </div>
+      <div class="radio-controls">
+        <button id="prevTrack">⏮</button>
+        <button id="playTrack">▶</button>
+        <button id="nextTrack">⏭</button>
+        <label class="local-file">Local Music<input id="localMusic" type="file" accept="audio/*" multiple /></label>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <aside class="panel hidden" id="menuPanel">
+      <div class="panel-head">
+        <div><small>WORLD CONTROL</small><h2>Sandbox Settings</h2></div>
+        <button id="closeMenu">×</button>
+      </div>
+
+      <label>City preset
+        <select id="citySelect">
+          <option value="chandigarh">Chandigarh</option>
+          <option value="delhi">Delhi</option>
+          <option value="mumbai">Mumbai</option>
+          <option value="bengaluru">Bengaluru</option>
+          <option value="hamirpur">Hamirpur</option>
+        </select>
+      </label>
+
+      <label>Weather
+        <select id="weatherSelect">
+          <option value="live">Live weather</option>
+          <option value="clear">Clear</option>
+          <option value="rain">Rain</option>
+          <option value="fog">Fog</option>
+          <option value="storm">Storm</option>
+        </select>
+      </label>
+
+      <label>Traffic
+        <select id="trafficSelect">
+          <option value="normal">Normal</option>
+          <option value="light">Light</option>
+          <option value="heavy">Heavy</option>
+          <option value="chaos">Chaos</option>
+          <option value="off">Empty Roads</option>
+        </select>
+      </label>
+
+      <label>Time
+        <select id="timeSelect">
+          <option value="live">Live</option>
+          <option value="day">Day</option>
+          <option value="sunset">Sunset</option>
+          <option value="night">Night</option>
+        </select>
+      </label>
+
+      <div class="action-grid">
+        <button id="resetBtn">Reset Car</button>
+        <button id="spawnRamp">Spawn Ramp</button>
+        <button id="spawnBarrier">Spawn Barrier</button>
+        <button id="clearSpawned">Clear Spawned</button>
+      </div>
+
+      <div class="info-box">
+        <b>Spotify is optional</b>
+        <p id="spotifyStatus">Play immediately without Spotify. Connect it only if you want playback controls for your own account.</p>
+      </div>
+      <div class="credits">Map/world in this V1 is procedural. OSM city packs are the next expansion. Weather uses Open-Meteo when Live is selected.</div>
+    </aside>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
